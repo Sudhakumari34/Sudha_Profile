@@ -264,6 +264,27 @@ img { max-width: 100%; display: block; }
 
 .btn-full { width: 100%; justify-content: center; }
 
+.btn-download {
+  background: transparent;
+  color: var(--text-muted);
+  border: 1.5px solid var(--border);
+}
+
+.btn-download:hover {
+  border-color: var(--text-muted);
+  color: var(--text);
+  background: var(--bg-alt);
+  transform: translateY(-1px);
+}
+
+.btn-download svg {
+  transition: transform 0.2s ease;
+}
+
+.btn-download:hover svg {
+  transform: translateY(2px);
+}
+
 /* Social links */
 .social-links {
   display: flex;
