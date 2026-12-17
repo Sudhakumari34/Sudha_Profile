@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>J&amp;J Customer Connect — Sudha Kumari</title>
+  <meta name="description" content="Usability-driven redesign of Johnson &amp; Johnson's Customer Connect portal — 20% increase in user satisfaction, 15% drop in complaints." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../style.css" />
+  <link rel="stylesheet" href="../projects.css" />
+</head>
+<body>
+  <nav class="detail-nav">
+    <div class="detail-nav-inner">
+      <a href="../index.html#work" class="back-link">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M12 5l-7 7 7 7"/></svg>
+        Back to Work
+      </a>
+      <span class="detail-nav-title">J&amp;J Customer Connect</span>
+      <button class="detail-theme-toggle" id="themeToggle" aria-label="Toggle dark mode">🌙</button>
+    </div>
+  </nav>
+
+  <div class="detail-cover" style="background: linear-gradient(135deg,#fef3c7,#fcd34d);">🤝</div>
+
+  <div class="detail-hero">
+    <div class="detail-hero-inner">
+      <div class="detail-eyebrow"><span>Healthcare · CX Design · Sonata Software</span></div>
+      <h1 class="detail-title">J&amp;J Customer Connect</h1>
+      <p class="detail-subtitle">
+        Improving the experience of Johnson &amp; Johnson's customer connect portal through structured
+        usability reviews and targeted redesign — achieving a 20% increase in user satisfaction
+        and a 15% drop in user complaints.
+      </p>
+      <div class="detail-meta-row">
+        <div class="detail-meta-item"><span class="detail-meta-label">Company</span><span class="detail-meta-value">Sonata Software · J&amp;J</span></div>
+        <div class="detail-meta-item"><span class="detail-meta-label">Role</span><span class="detail-meta-value">UI/UX Designer</span></div>
+        <div class="detail-meta-item"><span class="detail-meta-label">Year</span><span class="detail-meta-value">Nov 2020 – Mar 2021</span></div>
+        <div class="detail-meta-item"><span class="detail-meta-label">Platform</span><span class="detail-meta-value">Web Portal</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="detail-content">
+    <div class="detail-section">
+      <span class="detail-section-label">Overview</span>
+      <h2 class="detail-section-title">A Portal Under Strain</h2>
+      <p>Johnson &amp; Johnson's Customer Connect portal served as the primary self-service touchpoint for healthcare professionals and institutional customers to manage orders, track deliveries, access account information and raise support requests.</p>
+      <p>Despite serving millions of interactions, the portal had accumulated usability debt over years of incremental additions. User complaints were rising, satisfaction scores were below target, and support ticket volumes indicated that users couldn't find or complete key tasks without help.</p>
+    </div>
+
+    <hr class="detail-divider" />
+
+    <div class="detail-section">
+      <span class="detail-section-label">Research</span>
+      <h2 class="detail-section-title">Finding the Real Problems</h2>
+      <p>I conducted a <strong>structured usability review</strong> of the existing portal — combining heuristic evaluation against Nielsen's 10 usability principles with analysis of support ticket patterns and complaint categories.</p>
+      <div class="detail-callout">"I've been using this portal for two years and I still can't find where to check my delivery status without calling support."</div>
+      <p>Key issues identified during the review:</p>
+      <ul style="margin: 0 0 14px 24px; color: var(--text-muted); line-height: 1.9; font-size: 1rem;">
+        <li>Navigation labels used internal J&amp;J terminology unfamiliar to external customers</li>
+        <li>Order status and tracking required navigating through three separate sections</li>
+        <li>Forms lacked inline validation — errors surfaced only on submission, often clearing user input</li>
+        <li>No persistent search across the portal — users had to know where to look</li>
+        <li>Mobile experience was an afterthought — key actions not accessible on smaller screens</li>
+      </ul>
+    </div>
+
+    <hr class="detail-divider" />
+
+    <div class="detail-section">
+      <span class="detail-section-label">Process</span>
+      <h2 class="detail-section-title">Review, Redesign, Validate</h2>
+      <div class="process-steps">
+        <div class="process-step"><span class="step-number">1</span><div class="step-title">Heuristic Evaluation</div><div class="step-desc">Systematic review of the portal against Nielsen's 10 heuristics, scoring severity for each violation and prioritising by user impact.</div></div>
+        <div class="process-step"><span class="step-number">2</span><div class="step-title">Support Ticket Analysis</div><div class="step-desc">Analysed 3 months of support tickets to identify patterns — which tasks generated the most confusion and complaints.</div></div>
+        <div class="process-step"><span class="step-number">3</span><div class="step-title">User Interviews</div><div class="step-desc">Conducted interviews with a sample of portal users — healthcare professionals and procurement administrators — to validate findings and uncover nuance.</div></div>
+        <div class="process-step"><span class="step-number">4</span><div class="step-title">Prioritised Redesign</div><div class="step-desc">Focused redesign effort on the highest-impact, highest-severity issues first — navigation restructure, order tracking consolidation, and form improvements.</div></div>
+        <div class="process-step"><span class="step-number">5</span><div class="step-title">Usability Testing</div><div class="step-desc">Tested redesigned flows with 8 representative users before handoff — validating that redesigned paths performed better than original.</div></div>
+      </div>
+    </div>
+
+    <hr class="detail-divider" />
+
+    <div class="detail-section">
+      <span class="detail-section-label">Design Decisions</span>
+      <h2 class="detail-section-title">What Changed</h2>
+      <div class="two-col">
+        <div class="two-col-card"><h4>Customer-First Navigation</h4><p>Replaced internal J&amp;J terminology with language real users used. Restructured the nav from organisation-based to task-based — "My Orders", "Get Support", "My Account".</p></div>
+        <div class="two-col-card"><h4>Unified Order Status</h4><p>Consolidated order tracking, delivery status and invoicing into a single "My Orders" hub — eliminating the cross-section navigation that frustrated users most.</p></div>
+        <div class="two-col-card"><h4>Inline Validation</h4><p>Redesigned all form interactions to validate fields in real time — error messages appeared at the field level, never on submission, and input was never wiped on error.</p></div>
+        <div class="two-col-card"><h4>Global Search</h4><p>Introduced a persistent global search that spans products, orders and support content — giving users a reliable escape hatch when navigation failed them.</p></div>
+      </div>
+    </div>
+
+    <hr class="detail-divider" />
+
+    <div class="detail-section">
+      <span class="detail-section-label">Outcomes</span>
+      <h2 class="detail-section-title">Measurable Improvements</h2>
+      <div class="outcomes-grid">
+        <div class="outcome-card"><span class="outcome-number">20%</span><span class="outcome-label">Increase in user satisfaction metrics</span></div>
+        <div class="outcome-card"><span class="outcome-number">15%</span><span class="outcome-label">Decrease in user complaints</span></div>
+        <div class="outcome-card"><span class="outcome-number">↓</span><span class="outcome-label">Reduced support ticket volume for navigation-related issues</span></div>
+      </div>
+      <p style="margin-top: 24px;">Prioritising user needs in every design decision — not feature parity, not internal convenience — was what drove these results. The improvements were targeted and evidence-backed, not speculative.</p>
+    </div>
+
+    <hr class="detail-divider" />
+
+    <div class="detail-section">
+      <span class="detail-section-label">Tools Used</span>
+      <h2 class="detail-section-title">Design Stack</h2>
+      <div class="tools-row">
+        <span class="tool-chip">Figma</span><span class="tool-chip">Sketch</span><span class="tool-chip">Adobe XD</span><span class="tool-chip">Jira</span>
+      </div>
+    </div>
+  </div>
+
+  <nav class="project-nav">
+    <div class="project-nav-inner">
+      <a href="crawford-fsls.html" class="project-nav-link"><span class="project-nav-direction">← Previous</span><span class="project-nav-title">Crawford FSLS</span></a>
+      <a href="skipq.html" class="project-nav-link next"><span class="project-nav-direction">Next →</span><span class="project-nav-title">SkipQ Adoption Gap</span></a>
+    </div>
+  </nav>
+
+  <script src="../script.js"></script>
+</body>
+</html>

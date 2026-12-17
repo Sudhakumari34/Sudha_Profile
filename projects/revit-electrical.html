@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Revit Electrical — Sudha Kumari</title>
+  <meta name="description" content="Redesigning the UX of Autodesk Revit's electrical engineering module — simplifying complex workflows for architects and engineers." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../style.css" />
+  <link rel="stylesheet" href="../projects.css" />
+</head>
+<body>
+  <nav class="detail-nav">
+    <div class="detail-nav-inner">
+      <a href="../index.html#work" class="back-link">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M12 5l-7 7 7 7"/></svg>
+        Back to Work
+      </a>
+      <span class="detail-nav-title">Revit Electrical</span>
+      <button class="detail-theme-toggle" id="themeToggle" aria-label="Toggle dark mode">🌙</button>
+    </div>
+  </nav>
+
+  <div class="detail-cover" style="background: linear-gradient(135deg,#d1fae5,#6ee7b7);">⚡</div>
+
+  <div class="detail-hero">
+    <div class="detail-hero-inner">
+      <div class="detail-eyebrow"><span>Enterprise · Engineering Tools · HCL Tech</span></div>
+      <h1 class="detail-title">Revit Electrical</h1>
+      <p class="detail-subtitle">
+        Rethinking the experience of electrical design workflows within Autodesk Revit —
+        making a powerful but notoriously complex tool more accessible to architects,
+        MEP engineers and project coordinators.
+      </p>
+      <div class="detail-meta-row">
+        <div class="detail-meta-item"><span class="detail-meta-label">Company</span><span class="detail-meta-value">HCL Tech</span></div>
+        <div class="detail-meta-item"><span class="detail-meta-label">Role</span><span class="detail-meta-value">UI/UX Designer</span></div>
+        <div class="detail-meta-item"><span class="detail-meta-label">Year</span><span class="detail-meta-value">2021–2024</span></div>
+        <div class="detail-meta-item"><span class="detail-meta-label">Platform</span><span class="detail-meta-value">Desktop (Windows)</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="detail-content">
+    <div class="detail-section">
+      <span class="detail-section-label">Overview</span>
+      <h2 class="detail-section-title">Complexity as the Default</h2>
+      <p>Revit is Autodesk's flagship BIM (Building Information Modelling) platform used by architects and engineers globally. The electrical module, while powerful, had grown complex over successive releases — with a steep learning curve, inconsistent interaction patterns, and workflows that required excessive steps to complete routine tasks.</p>
+      <p>The challenge: redesign core electrical workflows to reduce cognitive load, surface the most common tasks more efficiently, and create a more consistent experience — without disrupting the deep feature set experienced users depended on.</p>
+    </div>
+
+    <hr class="detail-divider" />
+
+    <div class="detail-section">
+      <span class="detail-section-label">The Challenge</span>
+      <h2 class="detail-section-title">Who Uses This, and How?</h2>
+      <p>I collaborated with <strong>15+ cross-functional stakeholders</strong> across engineering, product and development to understand the real user landscape: from junior engineers using Revit for the first time, to veteran MEP consultants with 15 years of Revit muscle memory.</p>
+      <div class="detail-callout">"Half my team avoids the electrical panel because it's too unpredictable. They route around it and do it manually."</div>
+      <p>This avoidance behaviour — routing around features that exist — pointed to a deeper trust problem. Users had stopped relying on parts of the tool altogether.</p>
+    </div>
+
+    <hr class="detail-divider" />
+
+    <div class="detail-section">
+      <span class="detail-section-label">Process</span>
+      <h2 class="detail-section-title">Research-Led Redesign</h2>
+      <div class="process-steps">
+        <div class="process-step"><span class="step-number">1</span><div class="step-title">Stakeholder Mapping</div><div class="step-desc">Identified and prioritised user segments by frequency of use, task complexity and impact. Built empathy maps for MEP engineers, architects and coordinators.</div></div>
+        <div class="process-step"><span class="step-number">2</span><div class="step-title">Task Analysis</div><div class="step-desc">Conducted detailed task analyses of the five highest-frequency electrical workflows — circuit creation, panel scheduling, load analysis, conduit routing and annotations.</div></div>
+        <div class="process-step"><span class="step-number">3</span><div class="step-title">Hypothesis Testing</div><div class="step-desc">Generated multiple design directions and tested them against real tasks with users in facilitated ideation sessions.</div></div>
+        <div class="process-step"><span class="step-number">4</span><div class="step-title">High-Fidelity Design</div><div class="step-desc">Produced high-fidelity wireframes and interactive prototypes for core workflows, with detailed component specifications for the development team.</div></div>
+        <div class="process-step"><span class="step-number">5</span><div class="step-title">IoT Integration POC</div><div class="step-desc">Worked with the IoT team to explore integration of real-time sensor data into the electrical model — building a POC demonstrating feasibility for future development.</div></div>
+        <div class="process-step"><span class="step-number">6</span><div class="step-title">Design System</div><div class="step-desc">Maintained and extended the design system for the Revit product line, ensuring cross-module consistency and improving design efficiency by 15%.</div></div>
+      </div>
+    </div>
+
+    <hr class="detail-divider" />
+
+    <div class="detail-section">
+      <span class="detail-section-label">Design Decisions</span>
+      <h2 class="detail-section-title">Simplifying Without Stripping</h2>
+      <div class="two-col">
+        <div class="two-col-card"><h4>Contextual Toolbars</h4><p>Replaced static, everything-visible toolbars with contextual ones that surface only tools relevant to the current selection — reducing visual clutter significantly.</p></div>
+        <div class="two-col-card"><h4>Guided Circuit Creation</h4><p>Redesigned circuit creation as a step-by-step guided flow rather than a form — matching the mental model of engineers who think in circuits, not database fields.</p></div>
+        <div class="two-col-card"><h4>Inline Validation</h4><p>Introduced real-time load calculation feedback directly in the panel scheduling view so engineers see code compliance status as they work, not at export time.</p></div>
+        <div class="two-col-card"><h4>IoT Live Data Layer</h4><p>The IoT POC demonstrated how real sensor readings could be overlaid on the BIM model — a future-facing capability the product team plans to build on.</p></div>
+      </div>
+    </div>
+
+    <hr class="detail-divider" />
+
+    <div class="detail-section">
+      <span class="detail-section-label">Outcomes</span>
+      <h2 class="detail-section-title">Impact Delivered</h2>
+      <div class="outcomes-grid">
+        <div class="outcome-card"><span class="outcome-number">15%</span><span class="outcome-label">Design efficiency improvement</span></div>
+        <div class="outcome-card"><span class="outcome-number">20%</span><span class="outcome-label">Team productivity increase</span></div>
+        <div class="outcome-card"><span class="outcome-number">20%</span><span class="outcome-label">POC effectiveness boost</span></div>
+      </div>
+    </div>
+
+    <hr class="detail-divider" />
+
+    <div class="detail-section">
+      <span class="detail-section-label">Tools Used</span>
+      <h2 class="detail-section-title">Design Stack</h2>
+      <div class="tools-row">
+        <span class="tool-chip">Figma</span><span class="tool-chip">Azure DevOps</span><span class="tool-chip">Jira</span><span class="tool-chip">Miro</span><span class="tool-chip">Sketch</span>
+      </div>
+    </div>
+  </div>
+
+  <nav class="project-nav">
+    <div class="project-nav-inner">
+      <a href="printfrill.html" class="project-nav-link"><span class="project-nav-direction">← Previous</span><span class="project-nav-title">Printfrill — Athena AI</span></a>
+      <a href="crawford-fsls.html" class="project-nav-link next"><span class="project-nav-direction">Next →</span><span class="project-nav-title">Crawford FSLS</span></a>
+    </div>
+  </nav>
+
+  <script src="../script.js"></script>
+</body>
+</html>
