@@ -1,0 +1,629 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Group Sales Tool — Lufthansa Systems · Sudha Kumari</title>
+  <meta name="description" content="UX redesign of Lufthansa Systems' Group Sales Tool — simplifying complex group flight booking for travel agencies and airline teams." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../style.css" />
+  <link rel="stylesheet" href="../projects.css" />
+  <style>
+    /* ---- Case-study-specific overrides ---- */
+    .cover-banner {
+      width: 100%;
+      min-height: 260px;
+      background: linear-gradient(135deg, #0a1628 0%, #0e3a6e 50%, #1a6fa8 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .cover-banner::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse at 70% 50%, rgba(255,165,0,.12) 0%, transparent 65%);
+    }
+    .cover-emoji {
+      font-size: 5rem;
+      position: relative;
+      z-index: 1;
+      filter: drop-shadow(0 4px 24px rgba(0,0,0,.4));
+    }
+    .cover-logo-row {
+      position: absolute;
+      top: 20px;
+      right: 28px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: rgba(255,255,255,.8);
+      font-size: 0.82rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+    }
+
+    /* Before / After comparison blocks */
+    .ba-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+      margin-top: 24px;
+    }
+    @media (max-width: 680px) { .ba-grid { grid-template-columns: 1fr; } }
+    .ba-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius); padding: 22px; }
+    .ba-card.before { border-top: 3px solid #ef4444; }
+    .ba-card.after  { border-top: 3px solid #22c55e; }
+    .ba-label {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      padding: 3px 10px;
+      border-radius: 24px;
+      margin-bottom: 14px;
+    }
+    .ba-card.before .ba-label { background: #fee2e2; color: #b91c1c; }
+    .ba-card.after  .ba-label { background: #dcfce7; color: #15803d; }
+    [data-theme="dark"] .ba-card.before .ba-label { background: rgba(239,68,68,.2); color: #fca5a5; }
+    [data-theme="dark"] .ba-card.after  .ba-label { background: rgba(34,197,94,.2); color: #86efac; }
+    .ba-heading { font-size: 0.95rem; font-weight: 700; margin-bottom: 10px; color: var(--text); }
+    .ba-list { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+    .ba-list li { font-size: 0.875rem; color: var(--text-muted); line-height: 1.55; padding-left: 18px; position: relative; }
+    .ba-list li::before { content: '→'; position: absolute; left: 0; font-weight: 700; }
+    .ba-card.before .ba-list li::before { color: #ef4444; }
+    .ba-card.after  .ba-list li::before { color: #22c55e; }
+    .ba-sub { font-size: 0.8rem; font-weight: 600; color: var(--accent); margin: 12px 0 6px; text-transform: uppercase; letter-spacing: 0.06em; }
+
+    /* Double diamond diagram */
+    .diamond-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+      margin-top: 24px;
+    }
+    @media (max-width: 640px) { .diamond-row { grid-template-columns: 1fr 1fr; } }
+    .diamond-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px 16px;
+      text-align: center;
+    }
+    .diamond-icon { font-size: 1.8rem; margin-bottom: 8px; }
+    .diamond-title { font-size: 0.9rem; font-weight: 700; margin-bottom: 8px; color: var(--accent); }
+    .diamond-items { font-size: 0.8rem; color: var(--text-muted); line-height: 1.6; }
+
+    /* Pain points grid */
+    .pain-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 24px; }
+    @media (max-width: 640px) { .pain-grid { grid-template-columns: 1fr; } }
+    .pain-col-title { font-size: 0.85rem; font-weight: 700; color: var(--accent); text-transform: uppercase; letter-spacing: 0.07em; margin-bottom: 12px; }
+    .pain-list { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+    .pain-list li { font-size: 0.875rem; color: var(--text-muted); padding-left: 18px; position: relative; line-height: 1.55; }
+    .pain-list li::before { content: '→'; position: absolute; left: 0; color: #f97316; font-weight: 700; }
+
+    /* Results row */
+    .result-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 24px; }
+    @media (max-width: 600px) { .result-row { grid-template-columns: 1fr; } }
+    .result-card { background: var(--accent-soft); border: 1px solid color-mix(in srgb, var(--accent) 25%, transparent); border-radius: var(--radius); padding: 24px 16px; text-align: center; }
+    .result-icon { font-size: 2rem; margin-bottom: 8px; }
+    .result-text { font-size: 0.9rem; color: var(--text-muted); line-height: 1.5; }
+    .result-text strong { color: var(--text); }
+  </style>
+</head>
+<body>
+
+  <!-- Nav -->
+  <nav class="detail-nav">
+    <div class="detail-nav-inner">
+      <a href="../index.html#work" class="back-link">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M12 5l-7 7 7 7"/></svg>
+        Back to Work
+      </a>
+      <span class="detail-nav-title">Group Sales Tool — Lufthansa Systems</span>
+      <button class="detail-theme-toggle" id="themeToggle" aria-label="Toggle dark mode">🌙</button>
+    </div>
+  </nav>
+
+  <!-- Cover -->
+  <div class="cover-banner">
+    <div class="cover-logo-row">✈ Lufthansa Systems</div>
+    <div class="cover-emoji">✈️</div>
+  </div>
+
+  <!-- Hero -->
+  <div class="detail-hero">
+    <div class="detail-hero-inner">
+      <div class="detail-eyebrow"><span>Aviation · Enterprise UX · HCL Tech</span></div>
+      <h1 class="detail-title">Group Sales Tool — Simplifying Complex Group Flight Booking</h1>
+      <p class="detail-subtitle">
+        Lufthansa Systems' Group Sales Tool (GST) connects travel agencies with airline teams managing
+        group flight requests. The system worked — but felt heavy. Dense screens, unclear states and
+        fragmented flows slowed down every task. I redesigned the end-to-end experience to feel
+        calmer, clearer and more controllable.
+      </p>
+      <div class="detail-meta-row">
+        <div class="detail-meta-item">
+          <span class="detail-meta-label">Client</span>
+          <span class="detail-meta-value">Lufthansa Systems · Eurowings</span>
+        </div>
+        <div class="detail-meta-item">
+          <span class="detail-meta-label">Employer</span>
+          <span class="detail-meta-value">HCL Tech</span>
+        </div>
+        <div class="detail-meta-item">
+          <span class="detail-meta-label">Role</span>
+          <span class="detail-meta-value">UI/UX Designer</span>
+        </div>
+        <div class="detail-meta-item">
+          <span class="detail-meta-label">Platform</span>
+          <span class="detail-meta-value">Web App (Desktop)</span>
+        </div>
+        <div class="detail-meta-item">
+          <span class="detail-meta-label">Design System</span>
+          <span class="detail-meta-value">Netline Design System</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Content -->
+  <div class="detail-content">
+
+    <!-- Context -->
+    <div class="detail-section">
+      <span class="detail-section-label">Context</span>
+      <h2 class="detail-section-title">Group booking is never simple</h2>
+      <p>
+        Have you ever tried planning a group trip — for a wedding, a school tour, or a company offsite —
+        and thought booking flights would be the easiest part? It rarely is.
+      </p>
+      <p>
+        Booking tickets for 15 or 30 people quickly becomes complex when you need to secure fares without
+        finalized passenger details. Some travellers haven't confirmed yet, others might join later — but
+        waiting too long risks fare changes or lost availability.
+      </p>
+      <div class="detail-callout">
+        "Group booking isn't just about flights — it's about securing the right fares at the right time, even with incomplete information."
+      </div>
+      <p>
+        This is the daily reality for travel agencies. They need to lock in flights at the right time, even
+        when all details aren't finalized, while ensuring the booking process stays structured and reliable.
+      </p>
+    </div>
+
+    <hr class="detail-divider" />
+
+    <!-- The Tool -->
+    <div class="detail-section">
+      <span class="detail-section-label">The Product</span>
+      <h2 class="detail-section-title">Lufthansa Systems' Group Sales Tool</h2>
+      <p>
+        GST is an enterprise system developed by Lufthansa Systems to manage complex group flight bookings.
+        It supports the transition from auto-pricing to manual handling as passenger volume increases —
+        and <strong>Eurowings was the first customer</strong>.
+      </p>
+      <div class="two-col" style="margin-top:24px;">
+        <div class="two-col-card">
+          <h4>Agency Users (External)</h4>
+          <p>Travel agency booking agents, corporate travel coordinators, and private users planning group travel. Key tasks: create and manage group requests (minimum 10 passengers), submit manual pricing requests for groups above 30, maintain passenger details throughout the booking lifecycle.</p>
+        </div>
+        <div class="two-col-card">
+          <h4>Airline Users (Internal)</h4>
+          <p>Airline sales team at Eurowings / Lufthansa. Key tasks: review group booking requests, provide manual pricing and approvals, manage alternative options and cancellations, manage role-based access.</p>
+        </div>
+      </div>
+    </div>
+
+    <hr class="detail-divider" />
+
+    <!-- Why this matters -->
+    <div class="detail-section">
+      <span class="detail-section-label">The Problem</span>
+      <h2 class="detail-section-title">Why clarity was critical</h2>
+      <p>As bookings move to manual handling, users needed clear booking status, pricing mode visibility and predictable next steps. Lack of clarity led to:</p>
+      <div class="outcomes-grid" style="margin-top:16px;">
+        <div class="outcome-card"><span class="outcome-number">😰</span><span class="outcome-label">Hesitation at every step</span></div>
+        <div class="outcome-card"><span class="outcome-number">❌</span><span class="outcome-label">Costly booking errors</span></div>
+        <div class="outcome-card"><span class="outcome-number">🐢</span><span class="outcome-label">Operational inefficiency</span></div>
+        <div class="outcome-card"><span class="outcome-number">📉</span><span class="outcome-label">Loss of user trust</span></div>
+      </div>
+    </div>
+
+    <hr class="detail-divider" />
+
+    <!-- Pain Points -->
+    <div class="detail-section">
+      <span class="detail-section-label">Research</span>
+      <h2 class="detail-section-title">Pain points across both applications</h2>
+      <p>Through hands-on usage of both applications as a new user and a full heuristic evaluation, I identified critical friction across the agency and airline sides.</p>
+      <div class="pain-grid">
+        <div>
+          <div class="pain-col-title">Agency Application</div>
+          <ul class="pain-list">
+            <li>High cognitive load from text-heavy screens</li>
+            <li>No clear hierarchy between primary and secondary actions</li>
+            <li>Confusing sign-in vs sign-up experience</li>
+            <li>Unclear booking states (review, reserve, confirm)</li>
+            <li>Fragmented flows with frequent popups</li>
+            <li>Missing or hidden steps — seat booking, ancillaries, payment</li>
+            <li>Long forms with excessive scrolling</li>
+            <li>Inconsistent labels and terminology</li>
+          </ul>
+        </div>
+        <div>
+          <div class="pain-col-title">Airline Application</div>
+          <ul class="pain-list">
+            <li>Too many menu items (≈10), hard to navigate</li>
+            <li>Multiple communication channels with unclear purpose</li>
+            <li>Poor spacing and alignment</li>
+            <li>Hidden actions (add, copy, delete) behind right-click only</li>
+            <li>No visual cues for advanced interactions</li>
+            <li>Multiple persistent tabs causing context confusion</li>
+            <li>Incorrect controls — checkboxes instead of radio buttons</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <hr class="detail-divider" />
+
+    <!-- Approach -->
+    <div class="detail-section">
+      <span class="detail-section-label">Approach</span>
+      <h2 class="detail-section-title">Double Diamond framework</h2>
+      <p>All work was aligned with the <strong>Netline Design System</strong> and followed a full Double Diamond process — from hands-on heuristic evaluation through sitemap and user flow redesign to high-fidelity delivery.</p>
+      <div class="diamond-row">
+        <div class="diamond-card">
+          <div class="diamond-icon">🔍</div>
+          <div class="diamond-title">Discover</div>
+          <div class="diamond-items">Identified friction through direct usage of both apps as a new user. Evaluated existing flows and structure.</div>
+        </div>
+        <div class="diamond-card">
+          <div class="diamond-icon">🎯</div>
+          <div class="diamond-title">Define</div>
+          <div class="diamond-items">Unclear hierarchy and system status. Poor action discoverability. Fragmented end-to-end journeys.</div>
+        </div>
+        <div class="diamond-card">
+          <div class="diamond-icon">🛠️</div>
+          <div class="diamond-title">Develop</div>
+          <div class="diamond-items">Agency: re-grouped content, new sitemap, simplified flows. Airline: reduced navigation depth 13 → 6 screens.</div>
+        </div>
+        <div class="diamond-card">
+          <div class="diamond-icon">🚀</div>
+          <div class="diamond-title">Deliver</div>
+          <div class="diamond-items">Corrected user flows, identified missing booking stages (seats, services, payment), foundation for end-to-end journey.</div>
+        </div>
+      </div>
+    </div>
+
+    <hr class="detail-divider" />
+
+    <!-- Requirements -->
+    <div class="detail-section">
+      <span class="detail-section-label">Goals</span>
+      <h2 class="detail-section-title">Requirements &amp; design goals</h2>
+      <div class="two-col">
+        <div class="two-col-card">
+          <h4>Requirements</h4>
+          <p>Reduce cognitive load · Clear hierarchy and CTA prioritization · Visible booking stages and pricing modes · Predictable, guided workflows · Complete end-to-end booking support</p>
+        </div>
+        <div class="two-col-card">
+          <h4>Design Goals</h4>
+          <p>Align with Netline Design System · Reuse system components wherever possible · Minimal custom components when required · Maintain enterprise flexibility with better clarity</p>
+        </div>
+      </div>
+    </div>
+
+    <hr class="detail-divider" />
+
+    <!-- Constraints -->
+    <div class="detail-section">
+      <span class="detail-section-label">Constraints</span>
+      <h2 class="detail-section-title">Working within real-world constraints</h2>
+      <div class="process-steps">
+        <div class="process-step">
+          <span class="step-number">1</span>
+          <div class="step-title">Late Stakeholder Access</div>
+          <div class="step-desc">No early interaction with Eurowings (the first customer). Major feedback came after partial finalization.</div>
+        </div>
+        <div class="process-step">
+          <span class="step-number">2</span>
+          <div class="step-title">Delayed Design System</div>
+          <div class="step-desc">The Netline Design System was shared 2 months after project start. Early work had to be adapted retrospectively.</div>
+        </div>
+        <div class="process-step">
+          <span class="step-number">3</span>
+          <div class="step-title">Limited Figma Access</div>
+          <div class="step-desc">Worked in Figma draft mode throughout. Designs adapted while maintaining consistency and quality.</div>
+        </div>
+      </div>
+    </div>
+
+    <hr class="detail-divider" />
+
+    <!-- Solution — Before / After screens -->
+    <div class="detail-section">
+      <span class="detail-section-label">Solution</span>
+      <h2 class="detail-section-title">Designing for clarity and control</h2>
+      <p>
+        The GST experience was redesigned to feel simpler and more intuitive — giving users better control
+        over complex booking tasks. A streamlined, step-by-step workflow allows users to search flights,
+        reserve quickly, review pricing, and confirm bookings with ease. Passenger details and additional
+        services can be managed later, keeping the entire journey seamless and connected.
+      </p>
+
+      <!-- Sign In -->
+      <h3 style="font-size:1.1rem; font-weight:700; margin: 32px 0 4px;">Sign In</h3>
+      <div class="ba-grid">
+        <div class="ba-card before">
+          <span class="ba-label">Before</span>
+          <div class="ba-sub">Mixed Entry Points</div>
+          <ul class="ba-list">
+            <li>Login and Sign-Up presented together with equal visual weight</li>
+            <li>Returning users had to pause and decide without guidance</li>
+          </ul>
+          <div class="ba-sub">Unfocused Actions</div>
+          <ul class="ba-list">
+            <li>Login, reset, and password actions competed visually</li>
+            <li>No clear primary CTA to guide the user</li>
+          </ul>
+          <div class="ba-sub">Limited Assistance</div>
+          <ul class="ba-list">
+            <li>Password visibility not available during entry</li>
+            <li>Errors appeared away from the input field</li>
+          </ul>
+        </div>
+        <div class="ba-card after">
+          <span class="ba-label">After</span>
+          <div class="ba-sub">Intent-Based Entry</div>
+          <ul class="ba-list">
+            <li>Login is clearly separated to support returning users</li>
+            <li>Users are guided from the first interaction</li>
+          </ul>
+          <div class="ba-sub">Focused Actions</div>
+          <ul class="ba-list">
+            <li>Primary Login CTA is visually emphasized for faster decisions</li>
+            <li>Secondary actions are de-emphasized to reduce noise</li>
+          </ul>
+          <div class="ba-sub">Inline Feedback</div>
+          <ul class="ba-list">
+            <li>Error messages appear directly below relevant fields</li>
+            <li>Faster correction without breaking user flow</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Sign Up -->
+      <h3 style="font-size:1.1rem; font-weight:700; margin: 32px 0 4px;">Sign Up</h3>
+      <div class="ba-grid">
+        <div class="ba-card before">
+          <span class="ba-label">Before</span>
+          <div class="ba-sub">Form-Heavy Experience</div>
+          <ul class="ba-list">
+            <li>Sign-Up button immediately opens a long, complex registration form</li>
+            <li>Large amount of information requested upfront</li>
+          </ul>
+          <div class="ba-sub">Hidden Guidance</div>
+          <ul class="ba-list">
+            <li>Password requirements revealed only after errors</li>
+            <li>Trial-and-error increased friction</li>
+          </ul>
+        </div>
+        <div class="ba-card after">
+          <span class="ba-label">After</span>
+          <div class="ba-sub">Progressive Sign-Up</div>
+          <ul class="ba-list">
+            <li>Registration broken into structured, manageable steps</li>
+            <li>Information collected gradually instead of all at once</li>
+          </ul>
+          <div class="ba-sub">Built-In Assistance</div>
+          <ul class="ba-list">
+            <li>Real-time password strength feedback supports users while typing</li>
+            <li>Password visibility control helps prevent input errors</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Home / Dashboard -->
+      <h3 style="font-size:1.1rem; font-weight:700; margin: 32px 0 4px;">Home Dashboard</h3>
+      <div class="ba-grid">
+        <div class="ba-card before">
+          <span class="ba-label">Before</span>
+          <div class="ba-sub">Overloaded First Impression</div>
+          <ul class="ba-list">
+            <li>Too many elements compete for attention</li>
+            <li>No clear visual hierarchy to guide where to start</li>
+          </ul>
+          <div class="ba-sub">Fragmented Journey</div>
+          <ul class="ba-list">
+            <li>Dashboard feels like disconnected sections</li>
+            <li>No clear, guided search flow</li>
+          </ul>
+          <div class="ba-sub">Effort-Heavy Experience</div>
+          <ul class="ba-list">
+            <li>File Search form is long, scroll-heavy with poor grouping</li>
+            <li>Primary actions not clearly distinguishable</li>
+          </ul>
+        </div>
+        <div class="ba-card after">
+          <span class="ba-label">After</span>
+          <div class="ba-sub">Clear Focus &amp; Hierarchy</div>
+          <ul class="ba-list">
+            <li>Flight Search positioned as the primary action</li>
+            <li>Layout guides users on where to begin</li>
+          </ul>
+          <div class="ba-sub">Quick Status Awareness</div>
+          <ul class="ba-list">
+            <li>Booking status shown as clickable cards with visible counts</li>
+            <li>Critical deadlines surfaced at a glance</li>
+          </ul>
+          <div class="ba-sub">Simplified Navigation</div>
+          <ul class="ba-list">
+            <li>File Search moved to menu as "View Bookings"</li>
+            <li>Clear inputs, messages, and feedback reduce errors</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Flight Search < 30 -->
+      <h3 style="font-size:1.1rem; font-weight:700; margin: 32px 0 4px;">Flight Search Results (&lt; 30 Passengers)</h3>
+      <div class="ba-grid">
+        <div class="ba-card before">
+          <span class="ba-label">Before</span>
+          <div class="ba-sub">Broken Flow &amp; Context Loss</div>
+          <ul class="ba-list">
+            <li>Price details open in new tabs, breaking continuity</li>
+            <li>Travel dates cannot be modified from the results screen</li>
+            <li>No sorting or filtering by price, time, or duration</li>
+          </ul>
+          <div class="ba-sub">Hidden Costs</div>
+          <ul class="ba-list">
+            <li>Terminology like "p.p." and German fare popups confuse users</li>
+            <li>Tax details hidden behind small, easy-to-miss icons</li>
+          </ul>
+        </div>
+        <div class="ba-card after">
+          <span class="ba-label">After</span>
+          <div class="ba-sub">Clear Booking Progress</div>
+          <ul class="ba-list">
+            <li>Stepper shows full journey: Search → Selection → Seats → Services → Review &amp; Payment → Confirmation</li>
+            <li>Sorting, filtering, horizontal date picker enable quick comparison</li>
+          </ul>
+          <div class="ba-sub">Information Upfront</div>
+          <ul class="ba-list">
+            <li>Basic price visible on flight cards; cancellation conditions colour-coded</li>
+            <li>Expanded cards reveal Basic vs Smart fares with benefits</li>
+            <li>Booking timer + sticky footer with selected price at all times</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Flight Search > 30 -->
+      <h3 style="font-size:1.1rem; font-weight:700; margin: 32px 0 4px;">Flight Search Results (&gt; 30 Passengers)</h3>
+      <div class="ba-grid">
+        <div class="ba-card before">
+          <span class="ba-label">Before</span>
+          <ul class="ba-list">
+            <li>Prices cannot be auto-generated for large groups, but this is not communicated to users</li>
+            <li>Displaying only "On Request" offers no explanation or next steps</li>
+            <li>No help text or tooltip to set expectations or guide action</li>
+          </ul>
+        </div>
+        <div class="ba-card after">
+          <span class="ba-label">After</span>
+          <ul class="ba-list">
+            <li>Info message explains that group bookings above 30 are priced on request</li>
+            <li>Flight cards replace prices with "Select Flight" button and clear "Price on request" label</li>
+            <li>Popup collects group details and submits a manual price request</li>
+            <li>Manual requests accessible from the dashboard via a dedicated card</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <hr class="detail-divider" />
+
+    <!-- Solution summary -->
+    <div class="detail-section">
+      <span class="detail-section-label">Solution Overview</span>
+      <h2 class="detail-section-title">Organizing complexity, not removing it</h2>
+      <div class="process-steps">
+        <div class="process-step">
+          <span class="step-number">1</span>
+          <div class="step-title">Clear Stage Separation</div>
+          <div class="step-desc">Explicit booking stages give users a mental model of where they are and what comes next at every point in the process.</div>
+        </div>
+        <div class="process-step">
+          <span class="step-number">2</span>
+          <div class="step-title">Action Hierarchy</div>
+          <div class="step-desc">Stronger visual differentiation between primary and secondary CTAs reduced hesitation and guided users to the right action.</div>
+        </div>
+        <div class="process-step">
+          <span class="step-number">3</span>
+          <div class="step-title">Missing Stages Added</div>
+          <div class="step-desc">Identified and designed Seat Selection, Add Services (Ancillaries), and Review &amp; Payment — completing the end-to-end journey.</div>
+        </div>
+        <div class="process-step">
+          <span class="step-number">4</span>
+          <div class="step-title">Simplified Airline Nav</div>
+          <div class="step-desc">Reduced navigation depth from 13 to 6 screens for airline users, with improved clarity and small-screen usability.</div>
+        </div>
+        <div class="process-step">
+          <span class="step-number">5</span>
+          <div class="step-title">New Sitemap</div>
+          <div class="step-desc">Re-grouped content and created a new sitemap for the agency application — bringing related tasks together logically.</div>
+        </div>
+        <div class="process-step">
+          <span class="step-number">6</span>
+          <div class="step-title">Netline Alignment</div>
+          <div class="step-desc">All components aligned with the Netline Design System. System components reused wherever possible; custom components minimized.</div>
+        </div>
+      </div>
+    </div>
+
+    <hr class="detail-divider" />
+
+    <!-- Results -->
+    <div class="detail-section">
+      <span class="detail-section-label">Outcomes</span>
+      <h2 class="detail-section-title">The results</h2>
+      <p>The redesigned GST improved clarity and speed across both applications.</p>
+      <div class="result-row">
+        <div class="result-card">
+          <div class="result-icon">🧭</div>
+          <div class="result-text"><strong>Easier navigation</strong> — users could move through booking steps with significantly less confusion</div>
+        </div>
+        <div class="result-card">
+          <div class="result-icon">⚡</div>
+          <div class="result-text"><strong>Faster bookings</strong> — the streamlined workflow sped up the entire booking process end to end</div>
+        </div>
+        <div class="result-card">
+          <div class="result-icon">🎯</div>
+          <div class="result-text"><strong>More confidence</strong> — users moved smoothly from flight selection to confirmation with control and clarity</div>
+        </div>
+      </div>
+      <div class="detail-callout" style="margin-top:28px;">
+        "A calmer, clearer, and more controllable Group Sales Tool experience — organizing complexity, not removing it."
+      </div>
+    </div>
+
+    <hr class="detail-divider" />
+
+    <!-- Tools -->
+    <div class="detail-section">
+      <span class="detail-section-label">Tools Used</span>
+      <h2 class="detail-section-title">Design stack</h2>
+      <div class="tools-row">
+        <span class="tool-chip">Figma</span>
+        <span class="tool-chip">Netline Design System</span>
+        <span class="tool-chip">Miro</span>
+        <span class="tool-chip">Jira</span>
+        <span class="tool-chip">Azure DevOps</span>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Prev / Next -->
+  <nav class="project-nav">
+    <div class="project-nav-inner">
+      <a href="hersheys-impact-analysis.html" class="project-nav-link">
+        <span class="project-nav-direction">← Previous</span>
+        <span class="project-nav-title">Hershey's Impact Analysis</span>
+      </a>
+      <a href="printfrill.html" class="project-nav-link next">
+        <span class="project-nav-direction">Next →</span>
+        <span class="project-nav-title">Printfrill — Athena AI</span>
+      </a>
+    </div>
+  </nav>
+
+  <script src="../script.js"></script>
+</body>
+</html>
